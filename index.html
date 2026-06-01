@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Admin Test</title>
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+
+<input type="text" id="nameInput" placeholder="Product Name">
+<br><br>
+
+<input type="text" id="priceInput" placeholder="Price">
+<br><br>
+
+<input type="file" id="imageInput" accept="image/*">
+<br><br>
+
+<button onclick="updateProduct()">Update Product</button>
+
+<hr>
+
+<h2>Product Preview</h2>
+
+<img id="productImage" src="https://via.placeholder.com/200" width="200">
+
+<h3 id="productName">Coffee</h3>
+
+<p id="productPrice">$5.00</p>
+
+<script>
+function updateProduct() {
+
+    document.getElementById("productName").innerText =
+        document.getElementById("nameInput").value;
+
+    document.getElementById("productPrice").innerText =
+        document.getElementById("priceInput").value;
+
+    const file = document.getElementById("imageInput").files[0];
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            document.getElementById("productImage").src = e.target.result;
+        };
+
+        reader.readAsDataURL(file);
+    }
+}
+</script>
+
+</body>
+  </html>
